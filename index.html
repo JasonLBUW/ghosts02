@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bauhaus Stream 48 kHz Spectrogram Mix</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="monitor">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Live stream plus ultrasonic WAV</p>
+            <h1>Bauhaus Stream Spectrogram Mix</h1>
+          </div>
+          <div class="actions">
+            <button id="startButton" type="button">Start Mix</button>
+            <button id="stopButton" type="button" disabled>Stop</button>
+          </div>
+        </div>
+
+        <div class="source-panel">
+          <label class="field field-wide">
+            <span>Stream URL</span>
+            <input id="streamUrl" type="url" value="https://libretime.bauhaus.fm/_a">
+          </label>
+          <label class="field">
+            <span>High frequency WAV</span>
+            <input id="wavFile" type="file" accept=".wav,audio/wav,audio/x-wav">
+          </label>
+          <label class="field">
+            <span>Stream volume</span>
+            <input id="streamGain" type="range" min="0" max="1.5" step="0.01" value="1">
+          </label>
+          <label class="field">
+            <span>WAV volume</span>
+            <input id="wavGain" type="range" min="0" max="1.5" step="0.01" value="1">
+          </label>
+          <label class="toggle">
+            <input id="loopWav" type="checkbox" checked>
+            <span>Loop WAV</span>
+          </label>
+        </div>
+
+        <div class="meter-grid" aria-live="polite">
+          <div class="meter">
+            <span>Audio context</span>
+            <strong id="sampleRate">Waiting</strong>
+          </div>
+          <div class="meter">
+            <span>Visible range</span>
+            <strong id="visibleRange">0-48 kHz</strong>
+          </div>
+          <div class="meter">
+            <span>WAV file</span>
+            <strong id="wavStatus">None</strong>
+          </div>
+          <div class="meter">
+            <span>FFT size</span>
+            <strong id="fftSize">32768</strong>
+          </div>
+        </div>
+
+        <div id="warning" class="warning" hidden></div>
+
+        <div class="spectrogram-wrap">
+          <canvas id="spectrogram" width="1280" height="640"></canvas>
+          <canvas id="axis" width="1280" height="640" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <section class="notes">
+        <div>
+          <h2>Direct Stream</h2>
+          <p>
+            The app plays https://libretime.bauhaus.fm/_a directly in the browser and routes it into the mix.
+            The server must allow browser audio access for the spectrogram to include the stream.
+          </p>
+        </div>
+        <div>
+          <h2>48 kHz Requirement</h2>
+          <p>
+            The WAV needs a 96 kHz or higher sample rate to contain content up to 48 kHz. The page shows
+            the actual browser audio rate because devices and browsers can resample.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
